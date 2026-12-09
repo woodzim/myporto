@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# File sumber besar (PDF portofolio & foto asli), tidak ikut deploy
+/sumber/

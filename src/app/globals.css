@@ -1,26 +1,119 @@
 @import "tailwindcss";
 
+/* ---------- Palet warna (light = default, dark = ditukar) ---------- */
+/* Creamy Avocado #DCF4A2 + French Blue #0055A4 */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --brand-primary: #0055a4;
+  --brand-cream: #dcf4a2;
+  --intro-delay: 1.9s;
+}
+
+:root[data-theme="dark"] {
+  --brand-primary: #dcf4a2;
+  --brand-cream: #0055a4;
+  color-scheme: dark;
+}
+
+:root.intro-seen {
+  --intro-delay: 0s;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-dark: #002a52;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-space-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-marquee: marquee 26s linear infinite;
+  --animate-marquee-view-all: marquee 55s linear infinite;
+  --animate-vinyl: vinyl 16s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes vinyl {
+    to {
+      transform: rotate(360deg);
+    }
   }
 }
 
+html {
+  background-color: var(--color-brand-cream);
+  color-scheme: light;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--color-brand-primary) var(--color-brand-cream);
+}
+
+html {
+  transition: background-color 0.5s ease;
+}
+
+/* body transparan supaya garis grid (z-index negatif) tetap terlihat */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--color-brand-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: color 0.5s ease;
+}
+
+::selection {
+  background: var(--color-brand-primary);
+  color: var(--color-brand-cream);
+}
+
+/* ---------- Intro overlay ---------- */
+.intro-seen #intro-overlay {
+  display: none;
+}
+
+/* ---------- Huruf judul hero naik satu per satu ---------- */
+@keyframes letter-rise {
+  from {
+    transform: translateY(105%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.letter {
+  display: inline-block;
+  animation: letter-rise 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i) * 70ms + var(--intro-delay));
+}
+
+/* ---------- Fade + naik untuk konten ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fade-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--intro-delay) + var(--d, 0ms));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

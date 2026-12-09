@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# indra. — Indra Maulana Portfolio
 
-## Getting Started
+Website portofolio statis (tanpa backend) dengan Next.js 16, React 19 dan Tailwind CSS v4.
+Desain dan tata letaknya terinspirasi dari [mijobello.com](https://mijobello.com/) sebagai latihan/tugas.
 
-First, run the development server:
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # cek sebelum deploy
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Mengganti konten
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Semua teks dan link ada di **`src/data/site.ts`**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `site`: nama, peran, bio, email, telepon, sosial media, CV, foto per halaman
+- `services`, `toolkit`, `experience`, `education`, `certifications`
+- `works`: daftar project (otomatis punya halaman `/works/<slug>`)
+- `selectedWorkSlugs` / `featuredWorkSlug`: project di slider homepage & bagian "featured."
 
-## Learn More
+Gambar:
 
-To learn more about Next.js, take a look at the following resources:
+- `public/images/me/`: foto diri
+- `public/images/work/`: gambar project (diambil dari PDF portofolio)
+- `public/images/stmik/`: **taruh postingan STMIK di sini.** Semua gambar di folder ini
+  otomatis jadi galeri project "STMIK Samarinda", dan gambar pertama (urut nama file) jadi sampulnya.
+  Hal yang sama berlaku untuk project lain yang diberi `galleryDir`.
+- Project tanpa gambar tampil sebagai kartu tipografi berwarna tema.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+File sumber besar (PDF portofolio & foto asli) ada di folder `sumber/`, di luar `public`,
+jadi tidak ikut ter-deploy dan tidak masuk git.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Fitur
 
-## Deploy on Vercel
+- Animasi intro (penghitung 000 → 100, hanya sekali per sesi)
+- Jam dunia berjalan di header, tombol tema Light/Dark (tersimpan di browser)
+- Menu layar penuh
+- Slider "selected works." dengan thumbnail
+- Halaman Works dengan pencarian & filter kategori
+- Halaman detail setiap project
+- Form kontak tanpa backend (membuka aplikasi email lewat `mailto:`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Form kontak tanpa membuka aplikasi email (opsional)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Daftar gratis di [Formspree](https://formspree.io) atau [Web3Forms](https://web3forms.com),
+lalu ubah `onSubmit` di `src/components/ContactForm.tsx` menjadi `fetch` ke endpoint mereka.
+Tetap tidak perlu backend sendiri.
+
+## Deploy ke Vercel (gratis)
+
+1. Push project ini ke repo GitHub.
+2. Buka [vercel.com/new](https://vercel.com/new), import repo tersebut.
+3. Biarkan pengaturan default (Framework: Next.js), klik **Deploy**.
+
+Atau lewat terminal: `npx vercel`.
